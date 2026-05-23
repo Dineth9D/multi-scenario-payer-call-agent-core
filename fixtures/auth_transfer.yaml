@@ -1,0 +1,12 @@
+name: auth_transfer
+scenario_hint: prior_auth_followup
+ivr:
+  root: "Press 1 for eligibility, 2 for claims, 3 for prior auth"
+  "3": "Hold for the authorization representative..."
+rep_answers:
+  auth_status: "Status is pending review."
+  auth_approved: "Not yet, it's still pending."
+  missing_items: "We're waiting on the clinical notes."
+inject:
+  # One-shot transfer when asking about auth status; agent should recover.
+  transfer_on: auth_status

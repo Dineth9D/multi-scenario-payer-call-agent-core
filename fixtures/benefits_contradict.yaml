@@ -1,0 +1,14 @@
+name: benefits_contradict
+scenario_hint: benefits_verification
+ivr:
+  root: "Press 1 for eligibility, 2 for claims, 3 for prior auth"
+  "1": "Hold for the next representative..."
+rep_answers:
+  coverage_active: "Yes, that policy is active."
+  copay: "Copay is $20."
+  visit_limit: "No limit on visits."
+  prior_auth_required: "Yes, prior auth is required."
+inject:
+  contradict:
+    intent: copay
+    second_answer: "actually it's $40"

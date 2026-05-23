@@ -1,0 +1,14 @@
+name: off_script
+scenario_hint: benefits_verification
+ivr:
+  root: "Press 1 for eligibility, 2 for claims, 3 for prior auth"
+  "1": "Hold for the next representative..."
+rep_answers:
+  coverage_active: "Yeah that policy's active."
+  copay: "Copay is twenty dollars."
+  visit_limit: "Hmm I'm not seeing a visit limit on this."
+  prior_auth_required: "That service does need a prior auth."
+off_script_answers:
+  copay: "Well, you know, it really depends on the day of the week and the weather - I'd have to pull up some additional details for you to be sure."
+inject:
+  off_script_on: copay

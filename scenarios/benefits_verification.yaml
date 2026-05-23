@@ -1,0 +1,32 @@
+name: benefits_verification
+description: >-
+  Before a patient's visit, confirm their insurance is active and what it
+  covers - copay, visit limits, and whether prior auth is required.
+ivr_path: ["1"]
+max_transfers: 1
+confidence_threshold: 0.6
+required_intents:
+  - intent: coverage_active
+    question: "Is the policy active for member {member_token}?"
+    parser: yes_no
+    required: true
+    output_field: coverage_active
+    match_keywords: ["policy", "active", "coverage"]
+  - intent: copay
+    question: "What is the copay for this visit?"
+    parser: dollar_amount
+    required: true
+    output_field: copay_usd
+    match_keywords: ["copay"]
+  - intent: visit_limit
+    question: "Is there a visit limit on this plan?"
+    parser: integer_or_none
+    required: false
+    output_field: visit_limit
+    match_keywords: ["visit limit", "limit"]
+  - intent: prior_auth_required
+    question: "Does this service require prior authorization?"
+    parser: yes_no
+    required: true
+    output_field: prior_auth_required
+    match_keywords: ["prior auth", "authorization", "prior"]

@@ -1,0 +1,7 @@
+name: unreachable
+scenario_hint: benefits_verification
+ivr:
+  root: ""
+rep_answers: {}
+inject:
+  unreachable: true

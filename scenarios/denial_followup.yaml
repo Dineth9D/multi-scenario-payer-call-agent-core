@@ -1,0 +1,26 @@
+name: denial_followup
+description: >-
+  A submitted claim was denied with a reason code. Find out exactly what is
+  needed to get the claim reprocessed.
+ivr_path: ["2"]
+max_transfers: 1
+confidence_threshold: 0.6
+required_intents:
+  - intent: denial_reason_code
+    question: "What is the denial reason code for member {member_token}'s claim?"
+    parser: reason_code
+    required: true
+    output_field: denial_reason_code
+    match_keywords: ["denial", "reason code", "code"]
+  - intent: claim_appealable
+    question: "Is this denial appealable?"
+    parser: yes_no
+    required: true
+    output_field: appealable
+    match_keywords: ["appeal", "appealable"]
+  - intent: missing_documents
+    question: "What documents are missing to reprocess this claim?"
+    parser: free_text
+    required: false
+    output_field: missing_documents
+    match_keywords: ["documents", "missing", "paperwork"]

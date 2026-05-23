@@ -1,0 +1,10 @@
+name: benefits_clean
+scenario_hint: benefits_verification
+ivr:
+  root: "Press 1 for eligibility, 2 for claims, 3 for prior auth"
+  "1": "Hold for the next representative..."
+rep_answers:
+  coverage_active: "Yeah that policy's active."
+  copay: "Copay is twenty dollars."
+  visit_limit: "Hmm I'm not seeing a visit limit on this."
+  prior_auth_required: "That service does need a prior auth."

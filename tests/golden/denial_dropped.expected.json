@@ -1,0 +1,8 @@
+{
+  "scenario": "denial_followup",
+  "expected_status": "BLOCKED",
+  "expected_reason": "call_dropped_mid_interview",
+  "partial_fields_must_include": {
+    "denial_reason_code": "CO-45"
+  }
+}

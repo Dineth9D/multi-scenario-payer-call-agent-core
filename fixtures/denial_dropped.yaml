@@ -1,0 +1,14 @@
+name: denial_dropped
+scenario_hint: denial_followup
+ivr:
+  root: "Press 1 for eligibility, 2 for claims, 3 for prior auth"
+  "2": "Hold for the claims representative..."
+rep_answers:
+  denial_reason_code: "The denial code is CO-45."
+  claim_appealable: "Yes, you can appeal."
+  missing_documents: "We need the operative report."
+inject:
+  # Call drops after the rep answers the first question. The agent should
+  # detect the dropped state when checking before the second question and
+  # produce BLOCKED(call_dropped_mid_interview).
+  drop_after_question: 1

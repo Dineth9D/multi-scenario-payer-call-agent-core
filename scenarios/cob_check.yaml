@@ -1,0 +1,22 @@
+# Fourth scenario - exists to prove the "one new YAML file, zero src/ edits"
+# extension contract. test_fourth_scenario.py uses this to lock the invariant.
+name: cob_check
+description: >-
+  Coordination of Benefits check: confirm whether this plan is primary or
+  secondary for the member, and capture the other carrier if any.
+ivr_path: ["4"]
+max_transfers: 1
+confidence_threshold: 0.6
+required_intents:
+  - intent: is_primary
+    question: "Is this plan primary for member {member_token}?"
+    parser: yes_no
+    required: true
+    output_field: is_primary
+    match_keywords: ["primary", "plan primary"]
+  - intent: other_carrier
+    question: "What is the other carrier on file, if any?"
+    parser: free_text
+    required: false
+    output_field: other_carrier
+    match_keywords: ["other carrier", "carrier"]

@@ -1,0 +1,6 @@
+{
+  "scenario": "benefits_verification",
+  "expected_status": "BLOCKED",
+  "expected_reason": "contradictory_answers",
+  "must_contain_in_detail": "copay"
+}

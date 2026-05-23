@@ -1,0 +1,26 @@
+name: prior_auth_followup
+description: >-
+  A pre-approval request is pending. Check its status and what (if anything)
+  is still missing.
+ivr_path: ["3"]
+max_transfers: 1
+confidence_threshold: 0.6
+required_intents:
+  - intent: auth_status
+    question: "What is the prior authorization status for member {member_token}?"
+    parser: free_text
+    required: true
+    output_field: auth_status
+    match_keywords: ["authorization status", "status"]
+  - intent: auth_approved
+    question: "Has the authorization been approved?"
+    parser: yes_no
+    required: true
+    output_field: approved
+    match_keywords: ["been approved", "approved"]
+  - intent: missing_items
+    question: "What items are missing from this authorization request?"
+    parser: free_text
+    required: false
+    output_field: missing_items
+    match_keywords: ["items are missing", "missing items"]

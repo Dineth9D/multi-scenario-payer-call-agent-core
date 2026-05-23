@@ -1,0 +1,9 @@
+{
+  "scenario": "prior_auth_followup",
+  "fields": {
+    "auth_status": "Status is pending review.",
+    "approved": false,
+    "missing_items": "We're waiting on the clinical notes."
+  },
+  "transfer_count_min": 1
+}

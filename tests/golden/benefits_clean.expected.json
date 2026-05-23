@@ -1,0 +1,10 @@
+{
+  "scenario": "benefits_verification",
+  "fields": {
+    "coverage_active": true,
+    "copay_usd": 20.0,
+    "visit_limit": null,
+    "prior_auth_required": true
+  },
+  "min_confidence": 0.9
+}

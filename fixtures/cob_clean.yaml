@@ -1,0 +1,9 @@
+# Fixture for the fourth scenario (cob_check). Used by test_fourth_scenario.py.
+name: cob_clean
+scenario_hint: cob_check
+ivr:
+  root: "Press 1 for eligibility, 2 for claims, 3 for prior auth, 4 for COB"
+  "4": "Hold for the coordination of benefits representative..."
+rep_answers:
+  is_primary: "Yes, this plan is primary."
+  other_carrier: "There's no other carrier on file."

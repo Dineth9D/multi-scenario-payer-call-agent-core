@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Build
+build/
+dist/
+*.egg-info/
+*.egg
+
+# uv
+.uv-cache/
+# uv.lock is intentionally committed for reproducible installs.
+
+# Test / type cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Runtime transcripts (generated per call)
+runs/
+
+# Confidential evaluation brief - per the PDF's notice, do not redistribute.
+# Evaluators already have it; keep it out of any shared repo.
+
+# Editor
+.idea/
+.vscode/
+*.swp
+.DS_Store
